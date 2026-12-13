@@ -1,0 +1,32 @@
+{
+  "name": "duo-ledger",
+  "version": "0.1.0",
+  "private": true,
+  "description": "你和你的 Agent 一起记的小账本：网页 + MCP",
+  "license": "ISC",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.server.json && vite build",
+    "check": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "start": "node dist/server/index.js",
+    "demo": "npm run build && node demo.mjs",
+    "mcp": "node dist/server/stdio.js",
+    "test": "npm run build && node --test test/ledger.test.mjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}
